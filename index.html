@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Estudio Fotográfico — Señalética</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a1a;
+    --ink-soft: #5a5a5a;
+    --ink-faint: #9a9a9a;
+    --paper: #f8f7f5;
+    --white: #ffffff;
+    --rule: #e2e0db;
+    --accent-basic: #c4a882;
+    --accent-pro: #2d4a6b;
+    --accent-pro-light: #e8eef5;
+    --tag-basic-bg: #f5efe6;
+    --tag-pro-bg: #e8eef5;
+    --green: #3d7a5a;
+    --green-bg: #edf5f0;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 48px 24px 80px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+  }
+
+  .header-left {}
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* OPTION CARDS */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 640px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+
+  .option-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .option-card.pro {
+    border-color: var(--accent-pro);
+  }
+
+  .option-header {
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .option-card.pro .option-header {
+    background: var(--accent-pro);
+  }
+
+  .option-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+
+  .option-tag.basic {
+    background: var(--tag-basic-bg);
+    color: var(--accent-basic);
+  }
+
+  .option-tag.pro {
+    background: rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+  }
+
+  .option-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .option-card.pro .option-title {
+    color: var(--white);
+  }
+
+  .option-subtitle {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .option-card.pro .option-subtitle {
+    color: rgba(255,255,255,0.65);
+  }
+
+  .option-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* PRODUCT ITEMS */
+  .product-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--rule);
+  }
+
+  .product-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .product-category {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .product-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .product-name a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    transition: border-color 0.15s;
+  }
+
+  .product-name a:hover {
+    border-color: var(--ink);
+  }
+
+  .product-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .spec-chip {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--paper);
+    color: var(--ink-soft);
+    border: 1px solid var(--rule);
+  }
+
+  .spec-chip.highlight {
+    background: var(--green-bg);
+    color: var(--green);
+    border-color: transparent;
+  }
+
+  .product-note {
+    font-size: 11px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* PRICE FOOTER */
+  .option-footer {
+    padding: 16px 20px;
+    background: var(--paper);
+    border-top: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .price-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .price-amount {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .price-note {
+    font-size: 10px;
+    color: var(--ink-faint);
+    margin-top: 1px;
+  }
+
+  .option-card.pro .option-footer {
+    background: var(--accent-pro-light);
+  }
+
+  /* COMPARISON TABLE */
+  .comparison-section {
+    margin-bottom: 40px;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .comparison-table th {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    background: var(--white);
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .comparison-table th:first-child {
+    width: 35%;
+  }
+
+  .comparison-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: middle;
+    color: var(--ink);
+  }
+
+  .comparison-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .comparison-table tr:nth-child(even) td {
+    background: rgba(255,255,255,0.5);
+  }
+
+  .comparison-table td:first-child {
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .check {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 9px;
+    line-height: 16px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .dash {
+    display: inline-block;
+    width: 16px;
+    text-align: center;
+    color: var(--ink-faint);
+    font-weight: 700;
+  }
+
+  /* RECOMMENDATION NOTE */
+  .rec-note {
+    background: var(--white);
+    border: 1.5px solid var(--accent-pro);
+    border-left: 4px solid var(--accent-pro);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 40px;
+  }
+
+  .rec-note-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-pro);
+    margin-bottom: 6px;
+  }
+
+  .rec-note p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  .rec-note p strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  footer span {
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-left">
+      <div class="eyebrow">Equipo Pólvora — Propuesta interna</div>
+      <h1>Mini estudio fotográfico<br><em>para documentación de señalética</em></h1>
+    </div>
+  </header>
+
+  <!-- OPTIONS -->
+  <div class="section-title">Comparativa de opciones</div>
+  <div class="options-grid">
+
+    <!-- OPCIÓN A: BÁSICA -->
+    <div class="option-card">
+      <div class="option-header">
+        <div class="option-tag basic">Opción A</div>
+        <div class="option-title">Kit Básico</div>
+        <div class="option-subtitle">Entrada funcional · Listo para usar hoy</div>
+      </div>
+      <div class="option-body">
+
+        <div class="product-item">
+          <div class="product-category">Iluminación</div>
+          <div class="product-name">
+            <a href="https://www.amazon.com.mx/NEEWER-2700-6500K-Regulable-Fotograf%C3%ADa-BP300/dp/B0FD2Y3HFR" target="_blank">
+              NEEWER BP300 — Kit 2 paneles LED bicolor
+            </a>
+          </div>
+          <div class="product-specs">
+            <span class="spec-chip">300 LEDs por panel</span>
+            <span class="spec-chip">2700–6500K</span>
+            <span class="spec-chip">850 lux / 0.5m</span>
+            <span class="spec-chip highlight">CRI 95+</span>
+            <span class="spec-chip">10W c/u</span>
+            <span class="spec-chip">Trípodes 150cm incluidos</span>
+          </div>
+          <div class="product-note">Panel 25×17 cm. Difusor integrado. Control por 5 temperaturas predefinidas y 10 niveles de brillo. Sin barndoors. Alimentación por USB 5V 2A (no incluye adaptador).</div>
+        </div>
+
+        <div class="product-item">
+          <div class="product-category">Fondo / Ciclorama</div>
+          <div class="product-name">
+            <a href="https://www.amazon.com.mx/PARNYCH-Fotogr%C3%A1fico-Ciclorama-Reutilizable-Fotograf%C3%ADa/dp/B0CC48MR9X" target="_blank">
+              PARNYCH Ciclorama tela blanca 3×6m
+            </a>
+          </div>
+          <div class="product-specs">
+            <span class="spec-chip">3 × 6 m</span>
+            <span class="spec-chip">Tela lavable</span>
+            <span class="spec-chip highlight">Reutilizable</span>
+          </div>
+          <div class="product-note">Fondo de tela blanca reutilizable. Requiere porta-ciclorama o soporte de pared separado (DIY con PVC ~$300 MXN).</div>
+        </div>
+
+      </div>
+      <div class="option-footer">
+        <div>
+          <div class="price-label">Inversión estimada</div>
+          <div class="price-note">Luces + fondo</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price-amount">~$2,800 MXN</div>
+          <div class="price-note">+ soporte DIY ~$300</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPCIÓN B: PRO -->
+    <div class="option-card pro">
+      <div class="option-header">
+        <div class="option-tag pro">Opción B</div>
+        <div class="option-title">Kit Profesional</div>
+        <div class="option-subtitle">Mayor control · Material de catálogo luxury</div>
+      </div>
+      <div class="option-body">
+
+        <div class="product-item">
+          <div class="product-category">Iluminación principal</div>
+          <div class="product-name">
+            <a href="https://www.amazon.com.mx/NEEWER-Pack-BiColor-Video-Soporte/dp/B06XW3B81V" target="_blank">
+              NEEWER 660 LED — Kit 2 luces bicolor + soportes
+            </a>
+          </div>
+          <div class="product-specs">
+            <span class="spec-chip">660 LEDs por luz (330+330)</span>
+            <span class="spec-chip">3200–5600K</span>
+            <span class="spec-chip">3300 lux / 1m</span>
+            <span class="spec-chip highlight">CRI 96+</span>
+            <span class="spec-chip">40W c/u</span>
+            <span class="spec-chip">Barndoors incluidas</span>
+            <span class="spec-chip">Soporte U 360°</span>
+          </div>
+          <div class="product-note">Cuerpo de aluminio. Control preciso por perillas independientes cálido/frío. Batería NP-F opcional (no incluida). Soportes 190cm incluidos.</div>
+        </div>
+
+        <div class="product-item">
+          <div class="product-category">Softbox (accesorio adicional)</div>
+          <div class="product-name">
+            <a href="https://www.amazon.com.mx/Bombillas-3200-5600K-pulgadas-Fotograf%C3%ADa-Regulables/dp/B0CJ2HV81M" target="_blank">
+              NEEWER Softbox plegable para panel 660 — 9.25"×9.25"
+            </a>
+          </div>
+          <div class="product-specs">
+            <span class="spec-chip">23.5 × 23.5 cm</span>
+            <span class="spec-chip highlight">Compatible 660</span>
+            <span class="spec-chip">Difusor + bolsa</span>
+          </div>
+          <div class="product-note">Difusión extra para materiales reflectivos: tezontle, cerámica vidriada, acero brushed. Esencial para señalética de lujo.</div>
+        </div>
+
+        <div class="product-item">
+          <div class="product-category">Fondo / Ciclorama</div>
+          <div class="product-name">
+            <a href="https://tecnoplanet.mx/01-1253-ciclorama-fondo-de-papel-super-white-super-blanco-1-35-x-11m.html" target="_blank">
+              Savage Seamless Paper — Super White 1.35m × 11m
+            </a>
+          </div>
+          <div class="product-specs">
+            <span class="spec-chip">1.35 × 11 m</span>
+            <span class="spec-chip">145 gsm</span>
+            <span class="spec-chip highlight">No reflectante</span>
+            <span class="spec-chip">Reciclable</span>
+          </div>
+          <div class="product-note">Estándar de la industria. Superficie de dientes finos sin reflexión especular — fondo limpio uniforme apto para catálogo luxury. Requiere soporte o porta-ciclorama.</div>
+        </div>
+
+      </div>
+      <div class="option-footer">
+        <div>
+          <div class="price-label">Inversión estimada</div>
+          <div class="price-note">Luces + softbox + fondo</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price-amount">~$6,500–8,000 MXN</div>
+          <div class="price-note">+ soporte DIY ~$300</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="comparison-section">
+    <div class="section-title">Tabla comparativa</div>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Criterio</th>
+          <th>Opción A — Básico</th>
+          <th>Opción B — Profesional</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Índice de reproducción de color (CRI)</td>
+          <td>95+</td>
+          <td>96+ (metal, sin ventilador)</td>
+        </tr>
+        <tr>
+          <td>Potencia lumínica</td>
+          <td>850 lux / 0.5m</td>
+          <td>3,300 lux / 1m</td>
+        </tr>
+        <tr>
+          <td>Control temperatura color</td>
+          <td>5 modos predefinidos</td>
+          <td>Continuo por perilla</td>
+        </tr>
+        <tr>
+          <td>Barndoors (control de derrame)</td>
+          <td><span class="dash">—</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Softbox / Difusión extra</td>
+          <td><span class="dash">—</span></td>
+          <td><span class="check">✓</span> (incluido en Opción B)</td>
+        </tr>
+        <tr>
+          <td>Apto para materiales reflectivos</td>
+          <td>Parcial</td>
+          <td>Sí (con softbox)</td>
+        </tr>
+        <tr>
+          <td>Fondo no reflectante (papel Savage)</td>
+          <td><span class="dash">—</span></td>
+          <td><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td>Posibilidad de ampliar con accesorios</td>
+          <td>Limitada (panel fijo)</td>
+          <td>Alta (ecosistema Neewer 660)</td>
+        </tr>
+        <tr>
+          <td>Tiempo de setup estimado</td>
+          <td>10 min</td>
+          <td>15–20 min</td>
+        </tr>
+        <tr>
+          <td>Calidad apta para catálogo luxury</td>
+          <td>Funcional</td>
+          <td>Sí</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RECOMMENDATION -->
+  <div class="rec-note">
+    <div class="rec-note-label">Recomendación</div>
+    <p>
+      La <strong>Opción A</strong> es suficiente para documentación interna y seguimiento de producción.
+      Para entregables de presentación a clientes como <strong>Park Hyatt, 1 Hotels o Belmond</strong>,
+      se recomienda la <strong>Opción B</strong>: el mayor CRI, las barndoors y el papel Savage
+      hacen la diferencia en materiales con reflexión (acero, cerámica vidriada, acrílico).
+      La inversión adicional se recupera en tiempo de retoque y en la percepción del estudio ante el cliente.
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>Equipo Pólvora · Guadalajara, Jalisco</span>
+    <span>Precios estimados Amazon México · Junio 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
